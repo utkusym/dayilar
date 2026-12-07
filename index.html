@@ -50,8 +50,8 @@ body.smooth canvas.art{image-rendering:auto}
 @media(max-width:520px){.logo{font-size:23px}.top .chip{display:none}}
 </style>
 <header class="top">
-  <canvas id="logoHead" class="px" width="12" height="12" style="width:40px;height:40px" aria-hidden="true"></canvas>
-  <div class="logo">dayılar<span>.io</span></div>
+  <span class="sp"></span>
+  <div class="brand"><canvas id="logoHead" class="px" width="12" height="12" aria-hidden="true"></canvas><div class="logo">dayılar<span>.io</span></div></div>
   <span class="sp"></span>
   <button class="icob" id="muteBtn" type="button" title="Sesi kapat" aria-label="Sesi kapat"></button>
 </header>
@@ -97,26 +97,33 @@ body.smooth canvas.art{image-rendering:auto}
 .llw{max-width:640px;margin:0 auto}
 </style>
 <section id="home" class="scr on" aria-label="Ana sayfa">
-  <div class="home">
-    <div class="hero">
-      <canvas id="mascot" class="px" width="16" height="29" role="img" aria-label="Dayı maskotu"></canvas>
-      <div class="ground"></div>
-      <h1>Çiz. Kandır. Yakala.</h1>
-      <p class="tagline" id="tagline" aria-live="polite">Kim çizdi bu rezilliği?</p>
-      <p class="credit">Dayı Loncası ailesi · Eretna2</p>
-    </div>
-    <div class="panel start">
-      <h2>Oyna</h2>
-      <p class="jhint" id="joinHint" hidden></p>
-      <label class="fld" id="nmWrap">Adın<input id="nm" maxlength="14" placeholder="Rumuzun" autocomplete="nickname"></label>
-      <div id="onl">
-        <button class="btn red go" id="createBtn" type="button">ODA KUR</button>
-        <div class="joinrow"><input id="codeIn" maxlength="4" placeholder="KOD" aria-label="Oda kodu" autocomplete="off"><button class="btn" id="joinBtn" type="button">KATIL</button></div>
-        <p class="note">Oda kur, linki Discord'a at, herkes kendi telefonundan ya da bilgisayarından girsin. Kayıt yok.</p>
+  <h1 class="sr">dayılar.io: çiz, kandır, yakala</h1>
+  <div class="hhead"><p class="hsub">ÇİZ · KANDIR · YAKALA</p><p class="tagline" id="tagline" aria-live="polite">Kim çizdi bu rezilliği?</p></div>
+  <div class="panel start">
+    <div class="ribbon"><span>OYNA</span></div>
+    <div class="hgrid">
+      <div class="hleft">
+        <div class="avring"><canvas id="meAv" class="px" width="128" height="128" role="img" aria-label="Senin suratın"></canvas></div>
+        <label class="fld" id="nmWrap">ADIN<input id="nm" maxlength="14" placeholder="Rumuzun" autocomplete="nickname"></label>
+        <p class="hint avhint">Lonca'dan biriysen adını yaz, kendi suratın çıksın.</p>
       </div>
-      <p class="note" id="offNote" hidden>Bu önizlemede oda açılmıyor. Oynamak için: utkusym.github.io/dayilar</p>
+      <div class="vline" aria-hidden="true"></div>
+      <div class="hright">
+        <p class="jhint" id="joinHint" hidden></p>
+        <div id="onl">
+          <button class="btn go big" id="createBtn" type="button"><i data-ic="play"></i>ODA KUR</button>
+          <div class="joinrow"><input id="codeIn" maxlength="4" placeholder="KOD" aria-label="Oda kodu" autocomplete="off"><button class="btn blue" id="joinBtn" type="button">KATIL</button></div>
+          <p class="note">Oda kur, linki Discord'a at, herkes kendi telefonundan ya da bilgisayarından girsin. Kayıt yok.</p>
+        </div>
+        <p class="note" id="offNote" hidden>Bu önizlemede oda açılmıyor. Oynamak için: utkusym.github.io/dayilar</p>
+        <div class="hmodes">
+          <div class="hm"><span class="em" aria-hidden="true">🕵️</span><div><b>Kim Çizdi?</b><small>Herkes çizer. Çizeni bul, sen de kandır.</small></div></div>
+          <div class="hm"><span class="em" aria-hidden="true">🎭</span><div><b>Sahtekar Dayı</b><small>Biri kelimeyi bilmiyor. Çizgisinden yakala.</small></div></div>
+        </div>
+      </div>
     </div>
   </div>
+  <p class="credit">Dayı Loncası ailesi · Eretna2</p>
 </section>
 
 
@@ -406,7 +413,7 @@ body.smooth canvas.art{image-rendering:auto}
 <section id="reveal" class="scr" aria-label="Sonuç">
   <div class="bar"><h2 id="rvTitle" style="font-size:clamp(24px,3.6vw,34px);text-shadow:3px 3px 0 #000"></h2><span class="sp"></span><button class="btn red" id="rvNext" type="button"><i data-ic="next" data-c="w"></i><span id="rvNextT">Sonraki</span></button></div>
   <div class="vgrid">
-    <div><div class="say" id="rvText"></div><div class="pic"><canvas id="rc" class="px art" width="480" height="270" aria-label="Çizim"></canvas></div><button class="mini" id="rvReplay" type="button"><i data-ic="play" data-c="w" data-sc="2"></i>Tekrar oynat</button></div>
+    <div><div class="say" id="rvText"></div><div class="pic"><canvas id="rc" class="px art" width="480" height="270" aria-label="Çizim"></canvas></div><div class="minirow"><button class="mini" id="rvReplay" type="button"><i data-ic="play" data-c="w" data-sc="2"></i>Tekrar oynat</button><button class="mini" id="rvSave" type="button"><i data-ic="next" data-c="w" data-sc="2"></i>Resmi kaydet / paylaş</button></div></div>
     <div class="panel"><div id="rvHead"></div><div id="rvVotes"></div><div class="gains" id="rvGains"></div><p class="note" id="rvNote"></p></div>
   </div>
 </section>
@@ -508,44 +515,117 @@ details.cus summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44p
 @media(max-width:820px){.vgrid{grid-template-columns:1fr}.modes{grid-template-columns:1fr}}
 </style>
 <style>
-/* ===== soft party look (overrides the old 8-bit skin) ===== */
-:root{--navy:#4B2FBF;--cream:#FFFFFF;--ink:#2B2340;--yel:#FFC83D;--red:#FF4D6D;--blue:#3BA4F5;--green:#2BC673;--gray:#DCD6EE;--mute:#6E6887;--line:#E6E1F5;--sh:rgba(30,12,90,.22);color-scheme:light}
-body{background:#5B3FD6 linear-gradient(165deg,#7656F0 0%,#5537C9 55%,#40279F 100%) fixed;background-image:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.5px),linear-gradient(165deg,#7656F0 0%,#5537C9 55%,#40279F 100%);background-size:34px 34px,100% 100%;background-attachment:fixed;color:#fff;font:17px/1.45 'Fredoka','Nunito',system-ui,sans-serif;font-weight:500}
-.panel{border:none;border-radius:22px;box-shadow:0 8px 0 var(--sh),0 18px 40px rgba(20,5,70,.25)}
-.btn{border:none;border-radius:14px;box-shadow:0 5px 0 var(--sh);font-weight:700;letter-spacing:.01em}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
-.btn.ghost{background:#F1EEFB;color:var(--ink)}
-.btn.red{background:var(--red)}
+/* ===== chunky party look: dark outlines, rectangular cards, candy buttons ===== */
+:root{--navy:#4B2FBF;--cream:#FFFFFF;--ink:#1F1646;--bd:#1F1646;--yel:#FFC93C;--red:#FF4D6D;--blue:#3E8BFF;--green:#29C46A;--gray:#DCD6EE;--mute:#625C80;--line:#E2DDF3;--sh:#1F1646;color-scheme:light}
+html{background:#3B2496}
+body{background-color:#5A3FD8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' fill='none' stroke='white' stroke-opacity='.13' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 58l9-2 22-22-7-7-22 22z M40 31l7 7'/%3E%3Cpath d='M140 18l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Cpath d='M28 118h44a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H52l-11 9v-9h-13a9 9 0 0 1-9-9v-16a9 9 0 0 1 9-9z'/%3E%3Cpath d='M118 128c8-9 17-9 23 0 6-9 15-9 23 0-6 9-15 11-23 4-8 7-17 5-23-4z'/%3E%3Ccircle cx='168' cy='86' r='11'/%3E%3Cpath d='M82 82l9 9 9-9 9 9'/%3E%3Cpath d='M96 176c4-6 12-6 16 0'/%3E%3Ccircle cx='186' cy='176' r='3'/%3E%3Ccircle cx='12' cy='184' r='4'/%3E%3C/svg%3E"),linear-gradient(165deg,#7A5BF2 0%,#5A3FD8 50%,#3F28A6 100%);background-size:200px 200px,100% 100%;background-position:0 0,0 0;background-repeat:repeat,no-repeat;background-attachment:fixed;color:#fff;font:17px/1.45 'Fredoka','Nunito',system-ui,sans-serif;font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.top{position:relative;padding:16px max(14px,2.5vw) 6px}
+.brand{display:flex;align-items:center;gap:10px}
+#logoHead{width:54px;height:54px;filter:drop-shadow(0 4px 0 var(--bd))}
+.logo{font-size:44px;font-weight:700;color:var(--yel);letter-spacing:.01em;line-height:1;text-shadow:3px 0 var(--bd),-3px 0 var(--bd),0 3px var(--bd),0 -3px var(--bd),2px 2px var(--bd),-2px -2px var(--bd),2px -2px var(--bd),-2px 2px var(--bd),0 7px 0 var(--bd)}
+.logo span{color:var(--red)}
+.icob{position:absolute;right:max(14px,2.5vw);top:22px;border:3px solid var(--bd);border-radius:12px;background:var(--blue);box-shadow:0 4px 0 var(--bd)}
+/* cards & buttons */
+.panel{border:3px solid var(--bd);border-radius:14px;box-shadow:0 8px 0 var(--bd)}
+.btn{border:3px solid var(--bd);border-radius:12px;box-shadow:0 5px 0 var(--bd);background:linear-gradient(#FFD763,#FFB61E);color:var(--ink);font-weight:700;letter-spacing:.02em;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 var(--bd)}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--bd)}
+.btn.red{background:linear-gradient(#FF7690,#F2385A);color:#fff}
+.btn.blue{background:linear-gradient(#64A8FF,#2F74F0);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.on{background:linear-gradient(#4FE08A,#21B25C);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input,select{border-radius:12px}
-.ib,.st,.ach,.vb,.gopt,.modeb,.wi,.sp2,.srch,.tagb,.del,.cchip,.badge,.timer,.imit,.gain,.rxl,.rxt,.owner,.jhint,.show,.mhelp,.ttl,.rolecard,.say{border-radius:14px}
-.tcol,.under,.prompt,.pic,.cv{border-radius:18px}
-.cv canvas,.pic canvas{border-radius:14px}
-.tbar,.tbar i{border-radius:99px}
-.sw{border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
-.sw.on{outline:none;box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
-canvas.av,.who canvas,.prow2 canvas,.who2 canvas,.scrow canvas,.ttl canvas,.wi canvas,.vb canvas,.sp2 canvas,.cchip canvas,.pass .avbig{border-radius:50%;background:#F3EFFF}
-.mhelp{background:#F3EFFF;color:var(--ink);border-radius:14px;padding:10px 12px}
-.ttl{background:var(--ink)}
-.rline{border:none;border-radius:0;box-shadow:0 4px 0 var(--sh)}
-.modeb.on{background:var(--yel);box-shadow:0 5px 0 #C9951B}
+input,select{border-radius:10px}
+.fld input,.joinrow input,.linkrow input,.sets select,.inrow input,.ctx input:not([type=range]),.srch{border:3px solid var(--bd)!important;border-radius:10px}
+/* small chips and tiles */
+.ib,.st,.ach,.vb,.gopt,.modeb,.wi,.sp2,.tagb,.del,.cchip,.badge,.imit,.gain,.owner,.jhint,.show,.mhelp,.ttl,.say,.timer{border-radius:10px}
+.st,.ach,.vb,.gopt,.modeb,.cchip,.wi{border:2px solid var(--line);transition:transform .12s,border-color .12s,box-shadow .12s}
+.st:hover,.ach:hover,.vb:hover:not(:disabled),.gopt:hover:not(:disabled),.modeb:hover{transform:translateY(-2px);border-color:var(--bd);box-shadow:0 4px 0 var(--bd)}
+.st.on,.ach.on,.vb.on,.gopt.on,.modeb.on{border-color:var(--bd);box-shadow:0 4px 0 var(--bd)}
+.st.on{outline:none;background:#FFF1C9}
 .vb.on,.gopt.on{background:var(--green);color:#fff}
-.scrow.win{background:#FFF4D4;border-radius:12px}
-.badge{padding:2px 8px}
-.hint{color:var(--mute)}
-html{background:#40279F}
-.ib.on{border-color:transparent;box-shadow:0 3px 0 #C9951B}
+.modeb.on{background:#FFF1C9}
+.ib.on{background:var(--yel);border-color:var(--bd);box-shadow:0 3px 0 var(--bd)}
 .cats .ib{border:2px solid var(--line)}
-.kb{border:2px solid var(--line)!important;border-radius:12px}
-.st.on{outline:3px solid var(--yel);outline-offset:0}
-.turn{background:rgba(30,12,90,.45);border:none;border-radius:12px;color:#fff}
-.chip,.icob,.mini{border:2px solid rgba(255,255,255,.55);border-radius:12px}
-.toast{background:var(--ink);color:#fff;border:none;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.ttl canvas{border:none}
-#mascot{width:190px;height:190px;animation:bob 2.2s ease-in-out infinite}
-.ground{width:150px;height:16px;border-radius:50%;background:rgba(20,5,70,.35);margin-top:-14px}
-@media(max-width:640px){#mascot{width:140px;height:140px}}
+.kb{border:3px solid var(--bd)!important;border-radius:10px;box-shadow:0 3px 0 var(--bd)}
+.tcol,.under{border:3px solid var(--bd);border-radius:14px;box-shadow:0 6px 0 var(--bd)}
+.cv{border:3px solid var(--bd);border-radius:14px;box-shadow:0 7px 0 var(--bd);overflow:hidden}
+.pic{border:3px solid var(--bd);border-radius:14px;box-shadow:0 7px 0 var(--bd);overflow:hidden}
+.prompt{border:3px solid var(--bd);border-radius:12px;box-shadow:0 5px 0 var(--bd)}
+.say{border:3px solid var(--bd);box-shadow:0 5px 0 var(--bd)}
+.imit{border:3px solid var(--bd);box-shadow:0 4px 0 var(--bd)}
+.timer{border:3px solid var(--bd);box-shadow:0 4px 0 var(--bd)}
+.tbar{border:3px solid var(--bd);border-radius:99px;height:16px;background:#2A1E64}.tbar i{border-radius:99px;background:linear-gradient(90deg,#FFD763,#FFB61E)}
+.turn{background:var(--ink);border:3px solid var(--bd);border-radius:10px;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sw{border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--bd)}
+.sw.on{outline:none;box-shadow:0 0 0 3px var(--bd),0 0 0 6px var(--yel);transform:scale(1.08)}
+canvas.av,.who canvas,.prow2 canvas,.who2 canvas,.scrow canvas,.ttl canvas,.wi canvas,.vb canvas,.sp2 canvas,.cchip canvas,.pass .avbig{border-radius:50%;background:#F1ECFF}
+.mhelp{background:#F1ECFF;color:var(--ink);border:2px solid var(--line);padding:10px 12px}
+.ttl{background:var(--ink)}
+.rline{background:var(--yel);color:var(--ink);border-top:3px solid var(--bd);border-bottom:3px solid var(--bd);box-shadow:none}
+.scrow.win{background:#FFF1C9;border-radius:10px}
+.chip,.mini{border:2px solid rgba(255,255,255,.7);border-radius:10px;background:rgba(31,22,70,.35)}
+.minirow{display:flex;flex-wrap:wrap;gap:8px}
+.toast{background:var(--ink);color:#fff;border:3px solid var(--yel);border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.toast.on{animation:toastIn .25s cubic-bezier(.2,.9,.3,1.3)}
+.hint{color:var(--mute)}
 h1,h2,h3{font-weight:700;letter-spacing:.005em}
+.rxt{border:3px solid var(--bd);border-radius:12px;box-shadow:0 4px 0 var(--bd)}
+.rxl{border:3px solid var(--bd);border-radius:12px;box-shadow:0 4px 0 var(--bd)}
+/* home */
+.hhead{text-align:center;margin:-2px 0 34px}
+.hsub{margin:0;font-weight:700;letter-spacing:.22em;font-size:15px;color:#fff;text-shadow:0 2px 0 var(--bd)}
+.tagline{min-height:1.6em;margin:6px 0 0;font-size:20px}
+.start{position:relative;max-width:980px;margin:0 auto;padding:46px clamp(18px,4vw,46px) 30px;color:var(--ink)}
+.ribbon{position:absolute;top:-30px;left:50%;transform:translateX(-50%);z-index:2}
+.ribbon span{display:block;background:linear-gradient(#64A8FF,#2F74F0);border:3px solid var(--bd);border-radius:10px;padding:6px 54px;font-size:30px;font-weight:700;color:var(--yel);letter-spacing:.06em;box-shadow:0 5px 0 var(--bd);text-shadow:2px 0 var(--bd),-2px 0 var(--bd),0 2px var(--bd),0 -2px var(--bd)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:12px;width:34px;height:34px;background:#2459C8;border:3px solid var(--bd);z-index:-1}
+.ribbon::before{left:-22px;transform:skewY(-12deg)}.ribbon::after{right:-22px;transform:skewY(12deg)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) 3px minmax(0,1.15fr);gap:clamp(18px,3.5vw,40px);align-items:center}
+.vline{align-self:stretch;background:var(--line);border-radius:3px}
+.hleft{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.avring{width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFE08A,#FFC93C);border:4px solid var(--bd);box-shadow:0 6px 0 var(--bd);display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+#meAv{width:136px;height:136px}
+.hleft .fld{width:100%;max-width:280px;text-align:left;font-weight:700;color:var(--blue);letter-spacing:.06em;font-size:14px}
+.avhint{margin:0;font-size:13px}
+.hright{display:flex;flex-direction:column;gap:12px}
+.btn.big{min-height:62px;font-size:24px;letter-spacing:.05em}
+.btn.big canvas{width:22px;height:22px}
+.hmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.hm{display:flex;gap:10px;align-items:center;background:#F6F3FF;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.hm .em{font-size:30px;line-height:1}
+.hm b{display:block;font-size:17px}.hm small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.invite #onl{display:flex;flex-direction:column;gap:12px}.invite #onl .joinrow{order:-1}.invite #createBtn{min-height:48px;font-size:17px;background:#fff}
+#onl{display:flex;flex-direction:column;gap:12px}
+@media(max-width:760px){.icob{width:40px;height:40px;right:10px}}
+.credit{text-align:center;margin:28px 0 0;font-size:14px;opacity:.85;letter-spacing:.04em}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.vline{display:none}.hmodes{grid-template-columns:1fr}.logo{font-size:34px}#logoHead{width:42px;height:42px}.ribbon span{font-size:24px;padding:5px 36px}.avring{width:124px;height:124px}#meAv{width:108px;height:108px}.icob{top:16px}}
+/* motion */
+.scr.on{animation:scrIn .34s cubic-bezier(.2,.9,.25,1.12) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes flipIn{from{opacity:0;transform:perspective(600px) rotateY(80deg)}to{opacity:1;transform:none}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{transform:none}}
+@keyframes pulse{50%{box-shadow:0 7px 0 var(--bd),0 0 0 8px rgba(41,196,106,.35)}}
+@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.vbtns .vb,.gopts .gopt,.scrow,.vrow,.ttl,.gain{animation:pop .36s cubic-bezier(.2,.9,.3,1.35) both}
+.scrow,.vrow{animation-name:slideIn}
+.vbtns>:nth-child(2),.gopts>:nth-child(2),#scList>:nth-child(2),#rvVotes>:nth-child(2){animation-delay:.05s}
+.vbtns>:nth-child(3),.gopts>:nth-child(3),#scList>:nth-child(3),#rvVotes>:nth-child(3){animation-delay:.1s}
+.vbtns>:nth-child(4),.gopts>:nth-child(4),#scList>:nth-child(4),#rvVotes>:nth-child(4){animation-delay:.15s}
+.vbtns>:nth-child(5),.gopts>:nth-child(5),#scList>:nth-child(5),#rvVotes>:nth-child(5){animation-delay:.2s}
+.vbtns>:nth-child(6),.gopts>:nth-child(6),#scList>:nth-child(6),#rvVotes>:nth-child(6){animation-delay:.25s}
+.vbtns>:nth-child(n+7),.gopts>:nth-child(n+7),#scList>:nth-child(n+7),#rvVotes>:nth-child(n+7){animation-delay:.3s}
+#rvTitle,#scT{animation:bounceIn .5s cubic-bezier(.2,.9,.3,1.3) both}
+.rvbig{animation:pop .45s .12s cubic-bezier(.2,.9,.3,1.4) both}
+.rolecard{animation:flipIn .55s .1s cubic-bezier(.2,.9,.3,1.2) both}
+#draw.shared.myturn .cv{outline:none;border-color:var(--green);animation:pulse 1.2s ease-in-out infinite}
+.timer.warn{animation:shake .4s linear infinite}
+.fly canvas{filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
 </style>
 <script src="supabase.js"></script>
 <script>
@@ -862,7 +942,7 @@ document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.c
 document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))tip.style.display='none';});
 
 /* ---------------- shared storage helpers ---------------- */
-const APPV='8';
+const APPV='9';
 function sget(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function sset(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 const QS=new URLSearchParams(location.search);
@@ -1235,6 +1315,12 @@ function showReveal(st,me){show('reveal');const kim=st.mode==='kim',rv=st.rv;if(
  rv.gain.forEach((g,i)=>{if(g>0)gb.append(el('span','gain',`${pName(i)} +${g}`));});
  drawPic($('#rc'),st,true);$('#rvNext').hidden=!O.host;$('#rvNote').textContent=O.host?'':'Kurucu devam ettirecek.';}
 $('#rvReplay').onclick=()=>{if(S)drawPic($('#rc'),S,true);};
+async function savePic(st){const ops=picFor(st);if(!ops){toast('Resim yükleniyor, birazdan tekrar dene');return;}const g=render(ops),band=70,c=document.createElement('canvas');c.width=W;c.height=H+band;const x=c.getContext('2d');x.fillStyle='#1F1646';x.fillRect(0,0,W,H+band);x.drawImage(g,0,0);
+ const rv=st.rv,cap=st.mode==='kim'?`"${st.text}"${rv?' · çizen: '+pName(rv.d):''}`:(rv?`Kelime: ${rv.word} · sahtekar: ${pName(rv.imp)}`:'');x.textBaseline='middle';x.font=`600 24px ${TEXT_FONT}`;x.fillStyle='#FFC93C';x.textAlign='left';let t=cap;while(x.measureText(t).width>W-200&&t.length>4)t=t.slice(0,-2);if(t!==cap)t+='…';x.fillText(t,22,H+band/2);x.textAlign='right';x.fillStyle='#fff';x.font=`700 26px ${TEXT_FONT}`;x.fillText('dayılar.io',W-22,H+band/2);
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('Kaydedilemedi');return;}const name=`dayilar-${Date.now()}.png`;
+ try{const f=new File([blob],name,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'dayılar.io'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+ const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast('Resim indirildi');}
+$('#rvSave').onclick=()=>{if(S)savePic(S);};
 /* -- scores -- */
 function showScore(st,me,fresh){show('score');const fin=st.final;$('#scT').textContent=fin?'Oyun bitti!':`Tur ${st.round+1}/${st.rounds} bitti`;const box=$('#scList');box.innerHTML='';
  const idx=st.players.map((_,i)=>i).sort((a,b)=>st.scores[b]-st.scores[a]);idx.forEach((i,r)=>{const row=el('div','scrow'+(r===0&&fin?' win':''));row.append(el('b','rk',(r+1)+'.'),avatar(pName(i)),el('span','pn',pName(i)+(i===me?' (sen)':'')+(r===0&&fin?' · KRAL DAYI':'')),el('span','dl',st.delta[i]?'+'+st.delta[i]:''),el('b','pt',String(st.scores[i])));box.append(row);});
@@ -1330,11 +1416,11 @@ if(/^https?:$/.test(location.protocol)&&NETMODE!=='local'){fetch(location.pathna
 /* ---------------- boot ---------------- */
 setIcon($('#muteBtn'),'snd','w');
 paintStampTo($('#logoHead'),SMAP.get('dayi'));
-paintStampTo($('#mascot'),SMAP.get('dayi'));
-$('#nm').value=ME.name;
+const meAv=()=>paintStampTo($('#meAv'),avatarStamp(($('#nm').value||'').trim()||'Misafir'));$('#nm').addEventListener('input',meAv);
+$('#nm').value=ME.name;meAv();
 if(!canOnline){$('#onl').hidden=true;$('#offNote').hidden=false;$('#nmWrap').hidden=true;}
 const qCode=(QS.get('oda')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-if(qCode&&canOnline){$('#codeIn').value=qCode;$('#joinHint').hidden=false;$('#joinHint').textContent=`Davet: ${qCode} odası. Adını yazıp KATIL'a bas.`;$('#joinBtn').classList.add('red');setTimeout(()=>$('#nm').focus(),80);}
+if(qCode&&canOnline){$('#codeIn').value=qCode;$('#joinHint').hidden=false;$('#joinHint').textContent=`Davet: ${qCode} odası. Adını yazıp KATIL'a bas.`;$('#joinBtn').classList.add('red');document.body.classList.add('invite');setTimeout(()=>$('#nm').focus(),80);}
 (()=>{const s=$('#oCat');[['karisik','Karışık'],...Object.entries(CATW).map(([k,v])=>[k,v.n]),['ekip','Ekipten biri'],['bizim','Bizim kelimeler']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o);});})();
 (()=>{const b=$('#cuCrew');CREW.forEach(([k,n])=>{const c=el('span','cchip');c.append(stampCanvas(SMAP.get('crew_'+k)),el('span',null,n));b.append(c);});})();
 renderCats();setTool('pen');
