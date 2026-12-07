@@ -117,9 +117,9 @@ body.smooth canvas.art{image-rendering:auto}
         </div>
         <p class="note" id="offNote" hidden>Bu önizlemede oda açılmıyor. Oynamak için: utkusym.github.io/dayilar</p>
         <div class="hmodes">
-          <div class="hm"><span class="em" aria-hidden="true">🕵️</span><div><b>Kim Çizdi?</b><small>Herkes çizer. Çizeni bul, sen de kandır.</small></div></div>
-          <div class="hm"><span class="em" aria-hidden="true">🤥</span><div><b>Uydur Dayı</b><small>Çizime sahte başlık uydur, arkadaşını kandır.</small></div></div>
-          <div class="hm"><span class="em" aria-hidden="true">🎭</span><div><b>Sahtekar Dayı</b><small>Biri kelimeyi bilmiyor. Çizgisinden yakala.</small></div></div>
+          <div class="hm"><canvas class="em" data-art="goz" width="96" height="96" aria-hidden="true"></canvas><div><b>Kim Çizdi?</b><small>Herkes çizer. Çizeni bul, sen de kandır.</small></div></div>
+          <div class="hm"><canvas class="em" data-art="agiz" width="96" height="96" aria-hidden="true"></canvas><div><b>Uydur Dayı</b><small>Çizime sahte başlık uydur, arkadaşını kandır.</small></div></div>
+          <div class="hm"><canvas class="em" data-art="gozluk" width="96" height="96" aria-hidden="true"></canvas><div><b>Sahtekar Dayı</b><small>Biri kelimeyi bilmiyor. Çizgisinden yakala.</small></div></div>
         </div>
       </div>
     </div>
@@ -620,8 +620,8 @@ h1,h2,h3{font-weight:700;letter-spacing:.005em}
 .btn.big{min-height:62px;font-size:24px;letter-spacing:.05em}
 .btn.big canvas{width:22px;height:22px}
 .hmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.hm{display:flex;gap:10px;align-items:center;background:#F6F3FF;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
-.hm .em{font-size:30px;line-height:1}
+.hm{display:flex;gap:12px;align-items:center;background:#F6F3FF;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.hm .em{width:42px;height:42px;flex:none}
 .hm b{display:block;font-size:17px}.hm small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
 .invite #onl{display:flex;flex-direction:column;gap:12px}.invite #onl .joinrow{order:-1}.invite #createBtn{min-height:48px;font-size:17px;background:#fff}
 #onl{display:flex;flex-direction:column;gap:12px}
@@ -654,8 +654,8 @@ h1,h2,h3{font-weight:700;letter-spacing:.005em}
 .urow{flex-direction:column;align-items:flex-start}
 .ut{font-size:18px}.upk{font-size:14px;color:var(--mute)}
 .modes{grid-template-columns:repeat(3,1fr)}
-.hmodes{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.modes{grid-template-columns:1fr}.hmodes{grid-template-columns:1fr}}
+.hmodes{grid-template-columns:1fr}
+@media(max-width:900px){.modes{grid-template-columns:1fr}}
 /* motion */
 .scr.on{animation:scrIn .34s cubic-bezier(.2,.9,.25,1.12) both}
 @keyframes scrIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
@@ -705,116 +705,241 @@ let AC=null,muted=false;
 function beep(f,d){if(muted)return;try{AC=AC||new AudioContext();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=.035;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.08));}catch(e){}}
 
 /* ---------------- stickers: phone emoji + a few drawn ones (smooth at any size) ---------------- */
+/* ---------------- our own sticker art: one hand-made style (ink outline, flat colours), drawn in a 100x100 box ---------------- */
+const INK='#1F1646';
+const K={skin:'#F6C9A2',red:'#E8434A',dred:'#B92B3A',org:'#F39A2B',yel:'#FFC93C',grn:'#47B55A',dgrn:'#2E7D43',blu:'#3E8BFF',lblu:'#8FD3FF',brn:'#8B5A35',dbrn:'#5E3A22',gry:'#9A97A8',lgry:'#D9D6E3',wht:'#FFFFFF',pnk:'#F48FB1',pur:'#7E57C2',blk:'#2B2B33',crm:'#FFF3D6',hl:'rgba(255,255,255,.6)'};
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const E=(x,y,rx,ry)=>`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`;
+const R=(x,y,w,h,r=0)=>r?`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`:`M${x} ${y}h${w}v${h}h${-w}Z`;
+const STAR=(x,y,n,r1,r2,rot=-90)=>{let d='';for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=(rot+i*180/n)*Math.PI/180;d+=(i?'L':'M')+(x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1);}return d+'Z';};
+const DROP=(x,y,s)=>`M${x} ${y-s}C${x+s*.8} ${y} ${x+s*.8} ${y+s*.9} ${x} ${y+s*.9}C${x-s*.8} ${y+s*.9} ${x-s*.8} ${y} ${x} ${y-s}Z`;
+const eyes=(x1,x2,y,r=4)=>[['f',INK,C(x1,y,r),0],['f',INK,C(x2,y,r),0],['f','#fff',C(x1+r*.35,y-r*.35,r*.35),0],['f','#fff',C(x2+r*.35,y-r*.35,r*.35),0]];
+const CARBODY='M8 66V52C8 46 12 43 18 43L30 27C32 24 35 22 39 22H63C67 22 70 24 72 27L82 43C90 43 94 47 94 53V66Z';
+const car=(col,extra)=>[...(extra||[]),['f',col,CARBODY],['f',K.lblu,'M35 28H50V43H24Z'],['f',K.lblu,'M54 28H66L76 43H54Z'],['f',K.blk,C(28,67,10)],['f',K.blk,C(74,67,10)],['f',K.lgry,C(28,67,4),0],['f',K.lgry,C(74,67,4),0],['f',K.hl,R(14,49,10,4,2),0]];
+const ART={
+ patlama:[['f',K.yel,STAR(50,50,12,46,27)],['f',K.org,STAR(50,50,12,28,15),0]],
+ kalp:[['f',K.red,'M50 86C20 66 7 47 13 30C19 13 42 11 50 28C58 11 81 13 87 30C93 47 80 66 50 86Z'],['f',K.hl,E(31,31,7,4),0]],
+ kirikkalp:[['f',K.red,'M50 86C20 66 7 47 13 30C19 13 42 11 50 28C58 11 81 13 87 30C93 47 80 66 50 86Z'],['s','M50 28L43 42L55 53L45 65L50 86',4],['f',K.hl,E(31,31,7,4),0]],
+ yildiz:[['f',K.yel,STAR(50,54,5,44,20)],['f',K.hl,E(40,40,5,3),0]],
+ unlem:[['f',K.red,'M38 10H62L57 62H43Z'],['f',K.red,C(50,80,9)]],
+ soru:[['l',K.pur,'M32 34C32 14 68 12 68 33C68 47 50 47 50 62',13],['f',K.pur,C(50,82,8)]],
+ ter:[['f',K.lblu,DROP(30,36,18)],['f',K.lblu,DROP(64,30,14)],['f',K.lblu,DROP(58,70,16)],['f',K.hl,C(26,40,4),0]],
+ ofke:[['l',K.red,'M28 42Q42 42 42 28M58 28Q58 42 72 42M72 58Q58 58 58 72M42 72Q42 58 28 58',9]],
+ zzz:[['l',K.blu,'M14 22H40L14 50H40',7],['l',K.blu,'M50 44H70L50 66H70',6],['l',K.blu,'M76 64H90L76 80H90',5]],
+ hiz:[['l',K.lgry,'M8 36H44M4 52H40M12 68H44',6],['b',K.wht,[C(62,52,17),C(80,44,12),C(80,62,11)]]],
+ ok:[['f',K.org,'M10 40H56V24L90 50L56 76V60H10Z']],
+ copadam:[['s','M50 36V64M50 46L30 58M50 46L70 58M50 64L36 90M50 64L64 90',7],['f',K.wht,C(50,22,13)]],
+ kahraman:[['f',K.skin,'M14 76C12 56 28 46 40 42C38 32 44 20 56 22C68 24 72 36 66 46C80 44 92 54 88 70C82 86 40 90 14 76Z'],['s','M40 42C46 46 56 48 66 46',4],['f',K.red,'M10 70C12 82 20 88 30 88L30 64C22 62 14 64 10 70Z']],
+ bacak:[['f',K.skin,'M38 6H60L58 66C70 70 84 74 86 80V84H36V66Z'],['f',K.red,'M34 78H86C90 86 84 94 74 94H40C34 94 32 86 34 78Z']],
+ el:[['l',K.skin,'M36 50L31 18M46 46L45 10M57 46L59 13M67 50L73 22M30 66L13 50',11],['f',K.skin,R(26,42,48,46,16)]],
+ goz:[['f',K.wht,E(31,50,18,23)],['f',K.wht,E(69,50,18,23)],['f',INK,C(35,55,9),0],['f',INK,C(73,55,9),0],['f','#fff',C(38,51,3),0],['f','#fff',C(76,51,3),0]],
+ agiz:[['f',K.red,'M10 50C22 32 40 34 50 43C60 34 78 32 90 50C70 53 30 53 10 50Z'],['f',K.dred,'M10 50C30 53 70 53 90 50C78 74 22 74 10 50Z'],['f',K.hl,E(64,60,8,3),0]],
+ biyik:[['f',K.dbrn,'M50 42C44 34 30 34 22 42C16 48 8 48 4 42C6 58 24 66 36 60C44 56 48 52 50 52C52 52 56 56 64 60C76 66 94 58 96 42C92 48 84 48 78 42C70 34 56 34 50 42Z']],
+ gozluk:[['s','M44 42C48 37 52 37 56 42',5],['f',K.blk,'M8 36H46C46 54 40 64 27 64C14 64 8 54 8 36Z'],['f',K.blk,'M54 36H92C92 54 86 64 73 64C60 64 54 54 54 36Z'],['l',K.lgry,'M16 44L24 40',3],['l',K.lgry,'M62 44L70 40',3]],
+ gulen:[['f',K.yel,C(50,50,41)],['s','M27 40Q34 31 41 40M59 40Q66 31 73 40',5],['f',K.dred,'M25 53H75C73 78 27 78 25 53Z'],['f',K.pnk,'M38 70C44 64 56 64 62 70C56 75 44 75 38 70Z',0],['f',K.lblu,DROP(14,52,9)],['f',K.lblu,DROP(86,52,9)]],
+ aglayan:[['f',K.yel,C(50,50,41)],['s','M27 38Q34 45 41 38M59 38Q66 45 73 38',5],['f',K.dred,E(50,68,14,11)],['l',K.lblu,'M33 44V86M67 44V86',7]],
+ kizgin:[['f',K.red,C(50,50,41)],['s','M26 34L42 42M74 34L58 42',6],...eyes(36,64,50,5),['s','M34 74Q50 62 66 74',6]],
+ got:[['f','#F7B59B','M50 30C40 14 12 16 10 44C8 70 30 88 50 76C70 88 92 70 90 44C88 16 60 14 50 30Z'],['s','M50 32C47 48 50 62 50 74',4],['f',K.hl,E(28,38,7,4),0],['f',K.hl,E(70,38,7,4),0]],
+ ortaparmak:[['l',K.skin,'M50 54L50 10',13],['f',K.skin,R(24,48,52,40,14)],['s','M37 48V58M63 48V58',3]],
+ yarrak:[['f',K.pur,'M28 80C12 68 16 42 34 31C46 23 60 25 68 17C77 23 80 41 72 53C64 67 50 92 28 80Z'],['f',K.grn,'M60 23C63 12 74 9 84 13C80 17 79 22 75 27C70 30 63 28 60 23Z'],['f',K.hl,E(36,48,5,10),0]],
+ meme:[['f','#F6C9A2',C(30,52,22)],['f','#F6C9A2',C(70,52,22)],['f','#D9757E',C(31,61,5)],['f','#D9757E',C(69,61,5)]],
+ kulot:[['f',K.blu,'M12 30H88L84 42C70 46 60 58 58 78H42C40 58 30 46 16 42Z'],['f','#2459C8',R(12,22,76,10,3)]],
+ sutyen:[['s','M14 42L26 12M86 42L74 12',4],['f',K.pnk,'M6 42C8 66 40 72 48 46C40 40 20 36 6 42Z'],['f',K.pnk,'M94 42C92 66 60 72 52 46C60 40 80 36 94 42Z'],['s','M48 46H52',4]],
+ prez:[['f','#C9C6D4',R(14,14,72,72,8)],['s',C(50,50,20),4],['s',C(50,50,13),3],['s','M14 24H86M14 76H86',2]],
+ tkagit:[['f',K.wht,'M66 40H88V88H66Z'],['s','M66 56H88M66 72H88',2],['f',K.wht,R(18,26,50,58,6)],['f',K.wht,E(43,26,25,10)],['f',K.lgry,E(43,26,9,4)]],
+ bok:[['f',K.brn,'M18 82C8 82 9 65 22 63H78C91 65 92 82 82 82Z'],['f',K.brn,'M27 63C18 61 21 46 33 46H67C79 46 82 61 73 63Z'],['f',K.brn,'M36 46C30 44 33 32 44 32C50 22 56 16 63 11C63 21 65 29 67 34C73 37 71 46 64 46Z'],['f','#fff',C(40,70,6)],['f','#fff',C(60,70,6)],['f',INK,C(41,71,3),0],['f',INK,C(61,71,3),0],['f','rgba(255,255,255,.35)',E(34,52,6,3),0]],
+ sinek:[['f','rgba(180,225,255,.85)',E(32,38,16,11)],['f','rgba(180,225,255,.85)',E(68,38,16,11)],['f',K.blk,E(50,60,16,22)],['f',K.blk,C(50,36,11)],['f',K.red,C(44,34,4),0],['f',K.red,C(56,34,4),0]],
+ koku:[['l','#8BC34A','M26 88C16 72 36 64 26 48C18 36 32 28 28 14M50 88C40 72 60 64 50 48C42 36 56 28 52 14M74 88C64 72 84 64 74 48C66 36 80 28 76 14',8]],
+ sumuk:[['f','#9CCC65','M30 18C30 8 70 8 70 18C74 34 62 40 60 54C58 70 66 76 62 86C58 94 46 92 47 84C48 72 54 66 50 56C46 46 26 36 30 18Z'],['f',K.hl,E(42,20,6,3),0]],
+ kusmuk:[['f','#B5C94E','M8 70C8 56 26 58 30 50C34 40 46 46 50 40C56 32 66 40 70 48C76 58 94 56 92 70C90 86 10 86 8 70Z'],['f',K.org,C(36,66,5)],['f',K.org,C(62,70,4)],['f','#8D6E3F',C(50,62,4)]],
+ kemik:[['f',K.crm,C(18,62,10)],['f',K.crm,C(28,76,10)],['f',K.crm,C(72,24,10)],['f',K.crm,C(82,38,10)],['l',K.crm,'M26 66L74 34',14]],
+ kafatasi:[['f','#F2EFE6','M50 10C26 10 14 26 14 46C14 60 22 66 28 70V86H72V70C78 66 86 60 86 46C86 26 74 10 50 10Z'],['f',INK,E(36,48,10,11),0],['f',INK,E(64,48,10,11),0],['f',INK,'M50 58L45 67H55Z',0],['s','M40 76V86M50 76V86M60 76V86',3]],
+ hayalet:[['f',K.wht,'M18 88V44C18 22 32 10 50 10C68 10 82 22 82 44V88L72 80L61 88L50 80L39 88L28 80Z'],['f',INK,E(40,42,5,8),0],['f',INK,E(60,42,5,8),0],['f',INK,E(50,60,6,8),0]],
+ tabut:[['f',K.brn,'M38 6H62L76 26L66 94H34L24 26Z'],['l',K.crm,'M50 30V64M40 41H60',5]],
+ leke:[['f','#C62828','M50 14C58 14 58 30 66 28C76 24 82 34 76 42C70 50 86 54 84 64C82 74 68 68 64 76C60 86 48 90 42 80C36 70 22 80 18 70C14 60 28 56 24 46C20 36 30 28 38 32C44 34 42 14 50 14Z'],['f','#C62828',C(86,30,5)],['f','#C62828',C(14,30,4)],['f',K.hl,E(40,44,6,3),0]],
+ tuvalet:[['f',K.wht,R(52,8,36,38,6)],['f',K.wht,'M8 46H72C72 70 58 80 40 80C22 80 8 70 8 46Z'],['f',K.wht,R(28,78,28,14,3)],['f',K.lgry,E(40,48,26,5)]],
+ araba:car(K.red),
+ taksi:car(K.yel,[['f',K.yel,R(42,12,18,11,2)]]),
+ polisaraba:car('#F5F5F8',[['f',K.red,R(40,13,11,10,2)],['f',K.blu,R(51,13,11,10,2)]]),
+ ambulans:[['f',K.wht,'M6 66V30C6 26 8 24 12 24H62V38H78L94 54V66Z'],['f',K.lblu,'M66 42H78L88 54H66Z'],['f',K.red,'M28 36H38V42H44V52H38V58H28V52H22V42H28Z',0],['f',K.blk,C(26,67,9)],['f',K.blk,C(76,67,9)]],
+ otobus:[['f',K.yel,R(6,22,88,46,8)],['f',K.lblu,R(12,30,16,14,2)],['f',K.lblu,R(32,30,16,14,2)],['f',K.lblu,R(52,30,16,14,2)],['f',K.lblu,R(72,30,16,24,2)],['f',K.blk,C(26,69,9)],['f',K.blk,C(74,69,9)]],
+ ucak:[['f','#EEF0F6','M50 6C56 6 58 14 58 22V40L92 58V66L58 58V80L70 88V94L50 90L30 94V88L42 80V58L8 66V58L42 40V22C42 14 44 6 50 6Z'],['f',K.blu,R(46,16,8,10,3),0]],
+ ufo:[['f','rgba(143,211,255,.75)','M28 56C28 30 72 30 72 56Z'],['f',K.gry,E(50,60,44,15)],['f',K.yel,C(26,62,4)],['f',K.yel,C(50,66,4)],['f',K.yel,C(74,62,4)]],
+ ev:[['f',K.crm,R(20,46,60,44,2)],['f',K.red,'M8 50L50 12L92 50Z'],['f',K.brn,R(42,64,16,26,2)],['f',K.lblu,R(26,56,12,12)],['f',K.lblu,R(62,56,12,12)]],
+ hapis:[['f','#5F5A6E',R(12,12,76,76,6)],['l',K.lgry,'M31 12V88M50 12V88M69 12V88',5]],
+ agac:[['f',K.brn,R(42,56,16,36,3)],['b',K.grn,[C(50,36,26),C(28,48,17),C(72,48,17)]],['f','rgba(255,255,255,.25)',E(42,26,8,4),0]],
+ gunes:[['f',K.org,STAR(50,50,12,47,35)],['f',K.yel,C(50,50,27)],...eyes(42,58,46,3),['s','M40 58Q50 66 60 58',4]],
+ plaj:[['l',INK,'M50 30L50 90',2],['f',K.red,'M6 48C12 18 88 18 94 48C82 42 70 42 62 48C56 42 44 42 38 48C30 42 18 42 6 48Z'],['f',K.wht,'M38 48C44 42 56 42 62 48C60 30 56 22 50 20C44 22 40 30 38 48Z',0],['f',K.yel,'M8 94C28 80 72 80 92 94Z']],
+ bulut:[['l',K.blu,'M30 74L26 88M50 74L46 88M70 74L66 88',5],['b','#ECEAF4',[C(36,46,18),C(58,38,22),C(74,52,15),R(22,46,58,20,10)]]],
+ ates:[['f',K.org,'M50 92C24 92 14 72 20 56C26 42 34 38 34 24C46 30 50 40 50 48C54 40 58 30 66 22C70 36 86 48 84 66C82 82 70 92 50 92Z'],['f',K.yel,'M50 90C38 90 32 80 36 70C40 62 46 60 48 50C56 58 66 66 64 76C62 86 56 90 50 90Z',0]],
+ bomba:[['s','M62 24C66 14 74 11 81 15',4],['f',K.yel,STAR(83,13,8,10,4)],['f',K.gry,R(52,22,16,12,3)],['f',K.blk,C(44,60,30)],['f',K.hl,E(32,46,7,4),0]],
+ para:[['f','#6FA83A',R(14,24,76,42,4)],['f','#7CB342',R(8,34,80,44,4)],['s',R(16,40,64,32,3),2],['f','#4E8A2B',C(48,56,11)],['t','₺',48,57,15,'#fff']],
+ telefon:[['f',K.blk,R(28,8,44,84,9)],['f',K.lblu,R(33,16,34,62,3),0],['f',K.gry,C(50,85,3),0],['f',K.hl,'M36 20L50 20L36 40Z',0]],
+ top:[['f',K.wht,C(50,50,40)],['f',INK,STAR(50,50,5,13,13*.81),0],['s','M50 37V12M62 46L86 38M58 61L72 82M42 61L28 82M38 46L14 38',3]],
+ kupa:[['l',K.yel,'M27 22C12 22 12 42 28 44M73 22C88 22 88 42 72 44',6],['f',K.yel,'M26 12H74V30C74 52 62 62 50 62C38 62 26 52 26 30Z'],['f',K.yel,R(44,62,12,14)],['f',K.brn,R(30,76,40,14,3)],['f',K.hl,E(38,26,4,9),0]],
+ mikrofon:[['f',K.blk,'M42 44H58L54 92H46Z'],['f',K.gry,C(50,28,19)],['s','M38 20H62M34 30H66M38 40H62',2]],
+ gitar:[['l',K.brn,'M58 42L86 12',8],['b','#D2853A',[C(38,66,23),C(58,46,16)]],['f',INK,C(46,58,7),0],['f',K.dbrn,R(80,6,12,12,2)]],
+ sise:[['f',K.dgrn,'M42 6H58V26C58 32 70 36 70 48V88C70 92 66 94 62 94H38C34 94 30 92 30 88V48C30 36 42 32 42 26Z'],['f',K.crm,R(30,54,40,22)],['f',K.hl,R(36,40,5,40,2),0]],
+ sigara:[['l','#BDBDBD','M74 30C70 22 80 18 76 8',4],['l',K.wht,'M16 74L72 38',12],['l',K.org,'M16 74L30 65',12],['f',K.red,C(74,37,6),0]],
+ hap:[['l',K.red,'M28 72L50 50',24],['l',K.wht,'M50 50L72 28',24],['s','M42 58L58 42',3]],
+ yuzuk:[['l',K.yel,C(50,62,26),7],['f',K.lblu,'M50 38L37 24L43 12H57L63 24Z']],
+ pasta:[['l','#FFD54F','M34 30V18M50 30V14M66 30V18',2],['f',K.blu,R(31,30,6,20,2)],['f',K.red,R(47,26,6,24,2)],['f',K.grn,R(63,30,6,20,2)],['f',K.pnk,R(14,48,72,40,5)],['f',K.wht,'M14 56C22 64 28 50 36 58C44 66 50 50 58 58C66 66 74 50 86 56V48H14Z',0],['f',K.org,DROP(34,14,5),0],['f',K.org,DROP(50,10,5),0],['f',K.org,DROP(66,14,5),0]],
+ kitap:[['f',K.red,R(12,62,76,18,3)],['f',K.blu,R(18,44,66,18,3)],['f',K.grn,R(10,26,70,18,3)],['s','M70 30V40M76 48V58M80 66V76',2]],
+ berber:[['f',K.wht,R(36,14,28,72,12)],['c',R(36,14,28,72,12)],['l',K.red,'M30 30L70 10M30 50L70 30M30 70L70 50M30 90L70 70',4],['u'],['s',R(36,14,28,72,12),5],['f',K.gry,R(32,8,36,8,3)],['f',K.gry,R(32,84,36,8,3)]],
+ bira:[['l','#F6B93B','M66 40C86 40 86 72 66 72',9],['f','#F6B93B',R(22,24,46,66,6)],['b',K.wht,[C(28,24,10),C(44,20,12),C(60,24,10)]],['l','rgba(255,255,255,.55)','M32 40V80',4]],
+ raki:[['f','#F4F1EA',R(38,30,24,62,4)],['f','rgba(143,211,255,.6)',R(38,12,24,20,2)],['s',R(38,12,24,80,4),5],['f',K.wht,R(44,40,10,10,2)],['f','#9CCC65',E(66,20,10,6)]],
+ cay:[['f','#F5F5F8',E(50,84,34,8)],['f',K.red,E(50,82,24,5),0],['f','#B83A1E','M36 18H64C64 30 58 36 58 46C58 58 66 64 66 78H34C34 64 42 58 42 46C42 36 36 30 36 18Z'],['f','rgba(255,255,255,.55)',R(37,18,26,7),0],['f',K.hl,R(45,52,4,20,2),0]],
+ terlik:[['f','#2459C8','M24 88C12 80 13 58 24 42C35 25 50 10 67 10C84 10 92 26 87 43C82 60 66 74 54 83C44 90 32 94 24 88Z'],['f',K.lblu,'M22 82C12 74 14 56 24 41C34 26 48 14 64 14C80 14 87 28 83 42C79 57 65 70 54 78C44 85 30 89 22 82Z',3],['f',K.blu,'M26 46C38 34 58 30 72 36L67 54C54 48 40 50 31 60Z'],['f',K.hl,E(68,24,8,4),0]],
+ doner:[['l',INK,'M50 4V96',4],['f','#B5651D','M32 14H68L61 86H39Z'],['s','M34 28H66M36 44H64M37 60H63M38 74H62',2]],
+ lahmacun:[['f','#E8B04A',C(50,50,42)],['f','#C0392B',C(50,50,33),0],['f',K.grn,C(40,40,4),0],['f',K.grn,C(60,56,4),0],['f',K.grn,C(52,36,3),0],['f',K.yel,'M64 26C76 30 80 42 76 48C70 40 66 34 64 26Z']],
+ burger:[['f','#E8A33D','M14 46C14 18 86 18 86 46Z'],['f',K.grn,'M10 50C20 44 28 56 38 48C48 56 56 44 66 50C76 56 84 44 90 50V56H10Z'],['f',K.dbrn,R(12,54,76,14,7)],['f','#E8A33D',R(14,66,72,16,8)],['f',K.crm,E(36,32,3,2),0],['f',K.crm,E(56,28,3,2),0],['f',K.crm,E(66,38,3,2),0]],
+ simit:[['l','#C8812F',C(50,50,28),20],['f',K.crm,E(30,40,3,2),0],['f',K.crm,E(48,24,3,2),0],['f',K.crm,E(70,32,3,2),0],['f',K.crm,E(76,56,3,2),0],['f',K.crm,E(58,76,3,2),0],['f',K.crm,E(34,70,3,2),0]],
+ nazar:[['f','#1E5AA8',C(50,50,42)],['f',K.wht,C(50,50,29),0],['f','#5DADE2',C(50,50,19),0],['f',INK,C(50,50,9),0],['f',K.hl,E(34,32,8,4),0]],
+ muz:[['l',K.yel,'M18 28C22 66 56 86 86 66',18],['f',K.dbrn,C(18,26,5)],['f',K.dbrn,C(86,66,5)]],
+ kedi:[['f',K.org,'M16 44L22 10L44 30Z'],['f',K.org,'M84 44L78 10L56 30Z'],['f',K.org,E(50,58,35,31)],...eyes(37,63,54,5),['f',K.pnk,'M46 63H54L50 68Z'],['s','M12 62L30 64M12 72L30 70M88 62L70 64M88 72L70 70',2]],
+ kopek:[['f','#C8935A',E(50,52,28,32)],['f',K.dbrn,'M24 28C6 32 8 64 20 68C26 58 28 44 32 34Z'],['f',K.dbrn,'M76 28C94 32 92 64 80 68C74 58 72 44 68 34Z'],['f',K.crm,E(50,68,15,11)],['f',INK,E(50,61,6,4),0],...eyes(39,61,46,4),['s','M44 72Q50 78 56 72',3]],
+ balik:[['f',K.lblu,'M76 50L94 32V68Z'],['f',K.lblu,'M12 50C26 24 66 24 80 50C66 76 26 76 12 50Z'],['f',K.wht,C(30,46,7)],['f',INK,C(31,46,4),0],['s','M50 36C56 44 56 56 50 64',3]],
+ civciv:[['l',K.org,'M42 80V94M56 80V94',3],['f',K.wht,'M22 78C8 62 16 34 40 32C44 18 62 14 66 28C78 30 88 42 82 58C78 74 60 84 22 78Z'],['f',K.red,'M54 18C52 8 62 6 62 14C66 6 74 10 70 18Z'],['f',K.org,'M82 36L94 40L82 46Z'],['f',INK,C(70,36,4),0],['s','M30 56C40 64 52 62 58 54',3]],
+ kus:[['f',K.blu,'M10 52L24 44L26 62Z'],['f',K.blu,E(46,58,28,22)],['f',K.blu,C(68,40,15)],['f',K.org,'M82 38L94 42L82 48Z'],['f',INK,C(71,37,4),0],['f','#2459C8','M34 52C44 46 58 50 60 60C50 66 38 64 34 52Z']],
+ guvercin:[['f',K.gry,'M10 52L24 44L26 62Z'],['f',K.gry,E(46,58,28,22)],['f',K.gry,C(68,40,15)],['f','#6FAE8E','M56 50C62 46 70 48 72 54C66 56 60 56 56 50Z',0],['f',K.pnk,'M82 38L94 42L82 46Z'],['f',K.red,C(71,37,4)],['f',INK,C(71,37,2),0]],
+ maymun:[['f',K.brn,C(18,48,12)],['f',K.brn,C(82,48,12)],['f',K.brn,C(50,48,31)],['b','#E8B98F',[E(40,46,12,13),E(60,46,12,13),E(50,62,20,14)]],...eyes(41,59,45,4),['f',INK,C(46,58,2),0],['f',INK,C(54,58,2),0],['s','M40 66Q50 74 60 66',3]],
+ esek:[['f',K.gry,'M32 34L24 2L42 26Z'],['f',K.gry,'M68 34L76 2L58 26Z'],['f',K.gry,E(50,52,25,32)],['f',K.lgry,E(50,74,19,13)],['f',INK,E(44,74,3,4),0],['f',INK,E(56,74,3,4),0],...eyes(40,60,44,4)],
+ domuz:[['f',K.pnk,'M18 36L24 12L40 24Z'],['f',K.pnk,'M82 36L76 12L60 24Z'],['f',K.pnk,C(50,54,36)],['f','#E86F9A',E(50,64,15,11)],['f',INK,E(45,64,3,4),0],['f',INK,E(55,64,3,4),0],...eyes(37,63,46,4)],
+ inek:[['l',K.crm,'M30 24C24 14 18 14 14 18M70 24C76 14 82 14 86 18',6],['f',K.wht,E(50,52,32,30)],['f',INK,'M24 36C32 32 38 40 34 48C28 52 20 46 24 36Z',0],['f',INK,'M66 30C74 30 78 38 72 42C66 44 62 36 66 30Z',0],['f',K.pnk,E(50,70,22,13)],['f',INK,E(43,70,3,4),0],['f',INK,E(57,70,3,4),0],...eyes(38,62,50,4)],
+ yilan:[['l',K.grn,'M16 88C58 88 64 68 44 60C24 52 26 32 50 28C64 26 72 30 74 34',15],['f',K.grn,E(80,34,13,10)],['l',K.red,'M92 36L100 32M92 36L100 40',2],['f',INK,C(82,30,3),0]],
+ timsah:[['f',K.grn,'M6 58C6 44 22 40 38 40H86C92 40 95 47 91 52L60 56C70 58 80 60 84 66H38C22 66 6 66 6 58Z'],['f',K.wht,'M48 52L52 56L56 52L60 56L64 52Z',0],['f',K.grn,C(30,38,9)],['f','#fff',C(30,37,5)],['f',INK,C(31,37,3),0]],
+ zurafa:[['f',K.yel,R(40,46,20,48)],['f',K.yel,E(54,36,22,15)],['l',K.dbrn,'M44 22V10M56 22V10',4],['f','#C47A2C',C(46,70,5),0],['f','#C47A2C',C(54,84,4),0],['f','#C47A2C',C(50,56,4),0],['f',INK,C(48,32,4),0],['f',INK,C(70,40,2),0]],
+ ahtapot:[['l',K.pur,'M28 50C20 70 26 82 14 88M42 54C40 72 46 84 38 92M58 54C60 72 54 84 62 92M72 50C80 70 74 82 86 88',9],['f',K.pur,'M20 54C16 16 84 16 80 54Z'],...eyes(40,60,40,5)],
+ penguen:[['f',K.org,E(40,90,9,4)],['f',K.org,E(60,90,9,4)],['f',K.blk,E(50,54,28,38)],['f',K.wht,E(50,60,18,28),0],...eyes(42,58,34,4),['f',K.org,'M45 42H55L50 50Z']],
+ kaplumbaga:[['f','#9CCC65',C(86,58,9)],['f','#9CCC65',E(28,70,7,6)],['f','#9CCC65',E(70,70,7,6)],['f',K.dgrn,'M14 66C14 30 80 30 80 66Z'],['s','M30 40L36 64M64 40L58 64M24 52H70',2],['f',INK,C(89,56,2),0]],
+ fil:[['f',K.gry,E(20,46,17,23)],['f',K.gry,E(80,46,17,23)],['f',K.gry,C(50,46,27)],['l',K.gry,'M50 58C50 74 44 86 32 88',12],['f',K.wht,'M38 64L32 76L42 70Z'],['f',K.wht,'M62 64L68 76L58 70Z'],...eyes(40,60,42,4)],
+ deve:[['l','#D4A15A','M26 70V94M40 70V94M64 70V94M76 70V94',6],['f','#D4A15A','M14 72C14 50 28 44 36 50C40 32 58 32 62 50C64 42 72 40 76 48L80 28C80 20 94 20 94 30L86 54C86 66 80 74 70 74H22C17 74 14 74 14 72Z'],['f',INK,C(88,28,2),0]],
+ keci:[['l',K.gry,'M38 28C32 14 22 12 18 18M62 28C68 14 78 12 82 18',6],['f',K.wht,E(18,44,12,6)],['f',K.wht,E(82,44,12,6)],['f',K.wht,E(50,50,24,28)],['f',K.wht,'M44 74L50 94L56 74Z'],['f',INK,R(36,44,10,4,2),0],['f',INK,R(54,44,10,4,2),0],['f',K.pnk,E(50,66,6,4),0]],
+ kirpi:[['f',K.dbrn,'M14 70L10 52L22 50L20 34L34 38L38 22L50 30L58 18L64 32L76 26L74 42L88 44L84 60Z'],['f','#E0B98A','M60 70C60 54 74 50 88 60C92 66 88 72 80 72Z'],['f',INK,C(92,64,3),0],['f',INK,C(76,60,3),0],['s','M14 72H84',4]],
+ sincap:[['f',K.org,'M58 88C90 82 96 40 74 26C60 16 48 30 56 40C66 52 60 70 48 74Z'],['f',K.org,E(40,68,16,20)],['f',K.org,C(38,42,13)],['f',K.org,'M32 32L30 18L42 28Z'],['f',INK,C(34,40,3),0],['f',K.crm,E(40,72,8,12),0]],
+ hamambocegi:[['s','M38 44L18 34M38 58L16 58M38 72L18 82M62 44L82 34M62 58L84 58M62 72L82 82',4],['s','M46 18C40 6 30 4 22 8M54 18C60 6 70 4 78 8',3],['f',K.dbrn,E(50,58,19,31)],['f',K.dbrn,C(50,22,9)],['s','M50 32V88',2]],
+};
+const P2A=new Map();const pth=d=>{let p=P2A.get(d);if(!p){p=new Path2D(d);P2A.set(d,p);}return p;};
+function drawArt(c,S,id){const L=ART[id];if(!L)return;c.save();c.scale(S/100,S/100);c.translate(-50,-50);c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;
+ for(const l of L){const t=l[0];
+  if(t==='f'){const p=pth(l[2]);c.fillStyle=l[1];c.fill(p);const w=l[3]===undefined?5:l[3];if(w){c.lineWidth=w;c.stroke(p);}}
+  else if(t==='s'){c.lineWidth=l[2]||5;c.stroke(pth(l[1]));}
+  else if(t==='l'){const p=pth(l[2]);c.lineWidth=l[3]+9;c.strokeStyle=INK;c.stroke(p);c.lineWidth=l[3];c.strokeStyle=l[1];c.stroke(p);c.strokeStyle=INK;}
+  else if(t==='b'){c.lineWidth=10;l[2].forEach(d=>c.stroke(pth(d)));c.fillStyle=l[1];l[2].forEach(d=>c.fill(pth(d)));}
+  else if(t==='c'){c.save();c.clip(pth(l[1]));}
+  else if(t==='u'){c.restore();c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;}
+  else if(t==='t'){c.fillStyle=l[5];c.font=`700 ${l[4]}px 'Fredoka',system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(l[1],l[2],l[3]);}}
+ c.restore();}
 const EMOJI_FONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","Twemoji Mozilla",sans-serif';
 const STAMPS=[
  {id:'balon',name:'konuşma balonu',cat:'efekt',kind:'bubble',tags:['balon','konus','soyle','diyor','dedi','demis','laf','soz','sohbet','bagir','sesle','cagir']},
  {id:'dusunce',name:'düşünce balonu',cat:'efekt',kind:'thought',tags:['dusun','hayal','ruya','akl','fikir']},
- {id:'patlama',name:'patlama',cat:'efekt',e:['💥'],tags:['patla','bum','kaza','carp','vur','yikil','dov']},
- {id:'kalp',name:'kalp',cat:'efekt',e:['❤️'],tags:['kalp','ask','asik','sev','sevgili','opu','kalbi']},
- {id:'kirikkalp',name:'kırık kalp',cat:'efekt',e:['💔'],tags:['kirik','ayril','terk','uzgun','huzun','aldat']},
- {id:'yildiz',name:'yıldız',cat:'efekt',e:['⭐'],tags:['yildiz','parla','sasir','uzay']},
- {id:'unlem',name:'ünlem',cat:'efekt',e:['❗'],tags:['unlem','sok','aaa','oha','eyvah','dikkat']},
- {id:'soru',name:'soru işareti',cat:'efekt',e:['❓'],tags:['soru','neden','niye','merak','acaba','anlama']},
- {id:'ter',name:'ter damlası',cat:'efekt',e:['💦'],tags:['ter','terle','utan','stres','gergin','korku','kork']},
- {id:'ofke',name:'öfke',cat:'efekt',e:['💢'],tags:['sinir','ofke','kavga','delir','cildir']},
- {id:'zzz',name:'uyku',cat:'efekt',e:['💤'],tags:['uyu','uyku','horla','yorgun','esne']},
- {id:'hiz',name:'hız',cat:'efekt',e:['💨'],tags:['hiz','kos','kac','hizli','ucu','ucar','ucuy']},
- {id:'ok',name:'ok',cat:'efekt',e:['➡️'],tags:['ok','yon','git','gidi']},
+ {id:'patlama',name:'patlama',cat:'efekt',art:'patlama',tags:['patla','bum','kaza','carp','vur','yikil','dov']},
+ {id:'kalp',name:'kalp',cat:'efekt',art:'kalp',tags:['kalp','ask','asik','sev','sevgili','opu','kalbi']},
+ {id:'kirikkalp',name:'kırık kalp',cat:'efekt',art:'kirikkalp',tags:['kirik','ayril','terk','uzgun','huzun','aldat']},
+ {id:'yildiz',name:'yıldız',cat:'efekt',art:'yildiz',tags:['yildiz','parla','sasir','uzay']},
+ {id:'unlem',name:'ünlem',cat:'efekt',art:'unlem',tags:['unlem','sok','aaa','oha','eyvah','dikkat']},
+ {id:'soru',name:'soru işareti',cat:'efekt',art:'soru',tags:['soru','neden','niye','merak','acaba','anlama']},
+ {id:'ter',name:'ter damlası',cat:'efekt',art:'ter',tags:['ter','terle','utan','stres','gergin','korku','kork']},
+ {id:'ofke',name:'öfke',cat:'efekt',art:'ofke',tags:['sinir','ofke','kavga','delir','cildir']},
+ {id:'zzz',name:'uyku',cat:'efekt',art:'zzz',tags:['uyu','uyku','horla','yorgun','esne']},
+ {id:'hiz',name:'hız',cat:'efekt',art:'hiz',tags:['hiz','kos','kac','hizli','ucu','ucar','ucuy']},
+ {id:'ok',name:'ok',cat:'efekt',art:'ok',tags:['ok','yon','git','gidi']},
  {id:'dayi',name:'dayı',cat:'insan',kind:'face',p:{skin:'#F6C9A2',hair:'none',shine:true,must:true,brows:'thick',mouth:'smile'},tags:['dayi','amca','adam','abi','baba','kel','dazlak','kafa','dede']},
- {id:'teyze',name:'teyze',cat:'insan',e:['👵'],tags:['teyze','kadin','kiz','abla','anne','hanim','nine']},
- {id:'copadam',name:'insan',cat:'insan',e:['🧍','🚶'],tags:['insan','kisi','cocuk','herkes','millet','adamlar']},
- {id:'polis',name:'polis',cat:'insan',e:['👮'],tags:['polis','karakol','ceza','bekci']},
- {id:'palyaco',name:'palyaço',cat:'insan',e:['🤡'],tags:['palyaco','sirk','salak','aptal','mal']},
- {id:'kahraman',name:'süper kahraman',cat:'insan',e:['🦸','💪'],tags:['kahraman','super','pelerin','spoder','spider','kurtar','guclu']},
- {id:'asker',name:'asker',cat:'insan',e:['🪖','🎖️'],tags:['asker','askerlik','savas']},
- {id:'bacak',name:'bacak',cat:'insan',e:['🦵'],tags:['bacak','ayak','diz','tekme','topal']},
- {id:'el',name:'el',cat:'insan',e:['✋'],tags:['el','kol','tokat','tut','salla']},
- {id:'goz',name:'göz',cat:'insan',e:['👀'],tags:['goz','bak','izle']},
- {id:'agiz',name:'dudak',cat:'insan',e:['👄'],tags:['agiz','dudak','opucuk','ciglik']},
- {id:'biyik',name:'bıyık',cat:'insan',e:['🥸'],tags:['biyik','biyikli']},
- {id:'gozluk',name:'havalı',cat:'insan',e:['😎'],tags:['gozluk','havali','karizma','gozluklu']},
- {id:'gulen',name:'gülen surat',cat:'insan',e:['😂'],tags:['gul','mutlu','sevin','kahkaha','eglen']},
- {id:'aglayan',name:'ağlayan surat',cat:'insan',e:['😭'],tags:['agla','gozyas','hungur','mizmiz']},
- {id:'kizgin',name:'kızgın surat',cat:'insan',e:['😡'],tags:['kizgin','sinirli','ofkeli']},
- {id:'got',name:'göt',cat:'ayip',e:['🍑'],tags:['got','kic','popo','kalca']},
- {id:'ortaparmak',name:'orta parmak',cat:'ayip',e:['🖕'],tags:['ortaparmak','parmak','siktir','nanik']},
- {id:'yarrak',name:'yarrak',cat:'ayip',e:['🍆'],tags:['yarrak','yarag','penis','kamis','tasak','pipi','patlican']},
- {id:'meme',name:'meme',cat:'ayip',kind:'boobs',tags:['meme','gogus','bubi']},
- {id:'kulot',name:'külot',cat:'ayip',e:['🩲','👙'],tags:['kulot','tanga','boxer','camasir','don']},
- {id:'sutyen',name:'sütyen',cat:'ayip',e:['👙'],tags:['sutyen','bikini','mayo']},
- {id:'prez',name:'prezervatif',cat:'ayip',e:['🎈'],tags:['prezervatif','kondom','kaput']},
- {id:'tkagit',name:'tuvalet kağıdı',cat:'ayip',e:['🧻'],tags:['kagit','pecete','silmek','sildi']},
- {id:'bok',name:'bok',cat:'igrenc',e:['💩'],tags:['bok','kaka','sicmik','sicti','sicmis','sicar','sicip','sicmak','sicacak','pislik','gubre','diski','ishal']},
- {id:'sinek',name:'sinek',cat:'igrenc',e:['🪰','🦟'],tags:['sinek','vizilti','bocek']},
- {id:'koku',name:'koku',cat:'igrenc',e:['🤢'],tags:['koku','kok','osur','gaz','les','pis','igrenc']},
- {id:'sumuk',name:'sümük',cat:'igrenc',e:['🤧'],tags:['sumuk','sumuklu','salya','burun','hapsir']},
- {id:'kusmuk',name:'kusmuk',cat:'igrenc',e:['🤮'],tags:['kusmuk','kusuy','kustu','kusar','kusacak','mide','bulan']},
- {id:'kemik',name:'kemik',cat:'igrenc',e:['🦴'],tags:['kemik']},
- {id:'kafatasi',name:'kafatası',cat:'igrenc',e:['💀'],tags:['kafatasi','olum','olmus','iskelet','gebert','mezar']},
- {id:'hayalet',name:'hayalet',cat:'igrenc',e:['👻'],tags:['hayalet','ruh','cin']},
- {id:'tabut',name:'tabut',cat:'igrenc',e:['⚰️'],tags:['tabut','cenaze']},
- {id:'leke',name:'kan',cat:'igrenc',e:['🩸','💧'],tags:['kan','leke','ezil','yarala']},
- {id:'tuvalet',name:'tuvalet',cat:'igrenc',e:['🚽'],tags:['tuvalet','klozet','wc','lavabo','sifon','hela']},
- {id:'araba',name:'araba',cat:'nesne',e:['🚗'],tags:['araba','otomobil','arac','trafik','kaza','sofor','otoban']},
- {id:'taksi',name:'taksi',cat:'nesne',e:['🚕'],tags:['taksi','taksici']},
- {id:'otobus',name:'otobüs',cat:'nesne',e:['🚌'],tags:['otobus','dolmus','otogar','minibus']},
- {id:'polisaraba',name:'polis arabası',cat:'nesne',e:['🚓'],tags:['cevir','polisarab']},
- {id:'ambulans',name:'ambulans',cat:'nesne',e:['🚑'],tags:['ambulans','hastane','doktor','yarali','sedye','acil']},
- {id:'ucak',name:'uçak',cat:'nesne',e:['✈️'],tags:['ucak','havaalani','havalimani','tatil','yolculuk','pilot']},
- {id:'ufo',name:'ufo',cat:'nesne',e:['🛸'],tags:['ufo','uzayli','alien','kacirm']},
- {id:'ev',name:'ev',cat:'nesne',e:['🏠'],tags:['ev','bina','apartman','mahalle','oda','balkon']},
- {id:'hapis',name:'hapishane',cat:'nesne',e:['⛓️'],tags:['hapis','hapishane','cezaevi','zincir']},
- {id:'agac',name:'ağaç',cat:'nesne',e:['🌳'],tags:['agac','orman','park','bahce']},
- {id:'gunes',name:'güneş',cat:'nesne',e:['☀️'],tags:['gunes','sicak','bronz','sabah']},
- {id:'plaj',name:'plaj',cat:'nesne',e:['🏖️'],tags:['plaj','kumsal','tatil','yazlik']},
- {id:'bulut',name:'yağmur bulutu',cat:'nesne',e:['🌧️'],tags:['bulut','yagmur','gok','hava','firtina']},
- {id:'ates',name:'ateş',cat:'nesne',e:['🔥'],tags:['ates','yanan','yandi','yanar','yangin','alev','cehennem','yakiy','yakti','yakar']},
- {id:'bomba',name:'bomba',cat:'nesne',e:['💣'],tags:['bomba','patlat','dinamit']},
- {id:'para',name:'para',cat:'nesne',e:['💸'],tags:['para','zengin','lira','dolar','maas','borc','kumar','euro']},
- {id:'telefon',name:'telefon',cat:'nesne',e:['📱'],tags:['telefon','mesaj','instagram','tiktok','selfie','arad','ariyor']},
- {id:'top',name:'top',cat:'nesne',e:['⚽'],tags:['top','futbol','mac','gol','kaleci','penalti','halisaha','stadyum']},
- {id:'kupa',name:'kupa',cat:'nesne',e:['🏆'],tags:['kupa','sampiyon','kazan']},
- {id:'mikrofon',name:'mikrofon',cat:'nesne',e:['🎤'],tags:['mikrofon','sarki','rap','konser','karaoke','sahne']},
- {id:'gitar',name:'gitar',cat:'nesne',e:['🎸'],tags:['gitar','muzik','calgi']},
- {id:'sise',name:'şişe',cat:'nesne',e:['🍾'],tags:['sise','alkol','icki','sarhos','icti','sarap','sampanya']},
- {id:'bira',name:'bira',cat:'turk',e:['🍺'],tags:['bira','biralar']},
- {id:'raki',name:'rakı',cat:'turk',e:['🥛'],tags:['raki','ayran','sut']},
- {id:'sigara',name:'sigara',cat:'nesne',e:['🚬'],tags:['sigara','tutun','izmarit','duman']},
- {id:'hap',name:'hap',cat:'nesne',e:['💊'],tags:['hap','ilac']},
- {id:'yuzuk',name:'yüzük',cat:'nesne',e:['💍'],tags:['yuzuk','evlen','dugun','nisan']},
- {id:'pasta',name:'pasta',cat:'nesne',e:['🎂'],tags:['pasta','dogumgun','kutla']},
- {id:'kitap',name:'kitap',cat:'nesne',e:['📚'],tags:['kitap','okul','sinav','ders','kopya']},
- {id:'berber',name:'berber',cat:'nesne',e:['💈'],tags:['berber','tras','sac']},
- {id:'cay',name:'çay',cat:'turk',e:['🍵','☕'],tags:['cay','kahvehane','bardak','demli','kahve','okey','tavla']},
- {id:'terlik',name:'terlik',cat:'turk',e:['🩴','👡'],tags:['terlik','dayak','firlat','sopa']},
- {id:'doner',name:'döner',cat:'turk',e:['🥙'],tags:['doner','yemek','kebap','durum','usta']},
- {id:'lahmacun',name:'lahmacun',cat:'turk',e:['🫓','🍕'],tags:['lahmacun','pide','pizza']},
- {id:'burger',name:'hamburger',cat:'turk',e:['🍔'],tags:['hamburger','burger']},
- {id:'simit',name:'simit',cat:'turk',e:['🥯'],tags:['simit','kahvalti','firin','pogaca']},
- {id:'nazar',name:'nazar boncuğu',cat:'turk',e:['🧿'],tags:['nazar','boncuk','masallah','ugur']},
- {id:'muz',name:'muz',cat:'turk',e:['🍌'],tags:['muz']},
- {id:'kedi',name:'kedi',cat:'hayvan',e:['🐱'],tags:['kedi','pisi','miyav']},
- {id:'kopek',name:'köpek',cat:'hayvan',e:['🐶'],tags:['kopek','kucu','havla','it']},
- {id:'balik',name:'balık',cat:'hayvan',e:['🐟'],tags:['balik','deniz','olta','hamsi','yuz']},
- {id:'civciv',name:'tavuk',cat:'hayvan',e:['🐔'],tags:['civciv','tavuk','horoz','yumurta']},
- {id:'kus',name:'kuş',cat:'hayvan',e:['🐦'],tags:['kus','serce']},
- {id:'guvercin',name:'güvercin',cat:'hayvan',e:['🕊️'],tags:['guvercin','kumru']},
- {id:'maymun',name:'maymun',cat:'hayvan',e:['🐒'],tags:['maymun','goril','sempanze','orangutan']},
- {id:'esek',name:'eşek',cat:'hayvan',e:['🫏','🐴'],tags:['esek','ahir','katir']},
- {id:'domuz',name:'domuz',cat:'hayvan',e:['🐷'],tags:['domuz']},
- {id:'inek',name:'inek',cat:'hayvan',e:['🐮'],tags:['inek','dana','boga']},
- {id:'yilan',name:'yılan',cat:'hayvan',e:['🐍'],tags:['yilan']},
- {id:'timsah',name:'timsah',cat:'hayvan',e:['🐊'],tags:['timsah']},
- {id:'zurafa',name:'zürafa',cat:'hayvan',e:['🦒'],tags:['zurafa']},
- {id:'ahtapot',name:'ahtapot',cat:'hayvan',e:['🐙'],tags:['ahtapot']},
- {id:'penguen',name:'penguen',cat:'hayvan',e:['🐧'],tags:['penguen']},
- {id:'kaplumbaga',name:'kaplumbağa',cat:'hayvan',e:['🐢'],tags:['kaplumbaga','yavas']},
- {id:'fil',name:'fil',cat:'hayvan',e:['🐘'],tags:['fil']},
- {id:'deve',name:'deve',cat:'hayvan',e:['🐫'],tags:['deve']},
- {id:'keci',name:'keçi',cat:'hayvan',e:['🐐'],tags:['keci']},
- {id:'kirpi',name:'kirpi',cat:'hayvan',e:['🦔'],tags:['kirpi']},
- {id:'sincap',name:'sincap',cat:'hayvan',e:['🐿️'],tags:['sincap']},
- {id:'hamambocegi',name:'hamam böceği',cat:'hayvan',e:['🪳','🐜'],tags:['hamam','hamambocek','karinca']},
+ {id:'teyze',name:'teyze',cat:'insan',kind:'face',p:{skin:'#F6C9A2',scarf:'#C2185B',brows:'thin',mouth:'flat',cheeks:true},tags:['teyze','kadin','kiz','abla','anne','hanim','nine']},
+ {id:'copadam',name:'insan',cat:'insan',art:'copadam',tags:['insan','kisi','cocuk','herkes','millet','adamlar']},
+ {id:'polis',name:'polis',cat:'insan',kind:'face',p:{skin:'#F2C6A0',cap:'#22307A',must:true,brows:'thick',mouth:'flat'},tags:['polis','karakol','ceza','bekci']},
+ {id:'palyaco',name:'palyaço',cat:'insan',kind:'face',p:{skin:'#FFF3EA',hair:'curly',hairC:'#F39A2B',nose:'#E8434A',cheeks:true,brows:'thin',mouth:'grin'},tags:['palyaco','sirk','salak','aptal','mal']},
+ {id:'kahraman',name:'süper kahraman',cat:'insan',art:'kahraman',tags:['kahraman','super','pelerin','spoder','spider','kurtar','guclu']},
+ {id:'asker',name:'asker',cat:'insan',kind:'face',p:{skin:'#EDB98A',cap:'#4E6B3A',must:true,brows:'thick',mouth:'flat'},tags:['asker','askerlik','savas']},
+ {id:'bacak',name:'bacak',cat:'insan',art:'bacak',tags:['bacak','ayak','diz','tekme','topal']},
+ {id:'el',name:'el',cat:'insan',art:'el',tags:['el','kol','tokat','tut','salla']},
+ {id:'goz',name:'göz',cat:'insan',art:'goz',tags:['goz','bak','izle']},
+ {id:'agiz',name:'dudak',cat:'insan',art:'agiz',tags:['agiz','dudak','opucuk','ciglik']},
+ {id:'biyik',name:'bıyık',cat:'insan',art:'biyik',tags:['biyik','biyikli']},
+ {id:'gozluk',name:'havalı',cat:'insan',art:'gozluk',tags:['gozluk','havali','karizma','gozluklu']},
+ {id:'gulen',name:'gülen surat',cat:'insan',art:'gulen',tags:['gul','mutlu','sevin','kahkaha','eglen']},
+ {id:'aglayan',name:'ağlayan surat',cat:'insan',art:'aglayan',tags:['agla','gozyas','hungur','mizmiz']},
+ {id:'kizgin',name:'kızgın surat',cat:'insan',art:'kizgin',tags:['kizgin','sinirli','ofkeli']},
+ {id:'got',name:'göt',cat:'ayip',art:'got',tags:['got','kic','popo','kalca']},
+ {id:'ortaparmak',name:'orta parmak',cat:'ayip',art:'ortaparmak',tags:['ortaparmak','parmak','siktir','nanik']},
+ {id:'yarrak',name:'yarrak',cat:'ayip',art:'yarrak',tags:['yarrak','yarag','penis','kamis','tasak','pipi','patlican']},
+ {id:'meme',name:'meme',cat:'ayip',art:'meme',tags:['meme','gogus','bubi']},
+ {id:'kulot',name:'külot',cat:'ayip',art:'kulot',tags:['kulot','tanga','boxer','camasir','don']},
+ {id:'sutyen',name:'sütyen',cat:'ayip',art:'sutyen',tags:['sutyen','bikini','mayo']},
+ {id:'prez',name:'prezervatif',cat:'ayip',art:'prez',tags:['prezervatif','kondom','kaput']},
+ {id:'tkagit',name:'tuvalet kağıdı',cat:'ayip',art:'tkagit',tags:['kagit','pecete','silmek','sildi']},
+ {id:'bok',name:'bok',cat:'igrenc',art:'bok',tags:['bok','kaka','sicmik','sicti','sicmis','sicar','sicip','sicmak','sicacak','pislik','gubre','diski','ishal']},
+ {id:'sinek',name:'sinek',cat:'igrenc',art:'sinek',tags:['sinek','vizilti','bocek']},
+ {id:'koku',name:'koku',cat:'igrenc',art:'koku',tags:['koku','kok','osur','gaz','les','pis','igrenc']},
+ {id:'sumuk',name:'sümük',cat:'igrenc',art:'sumuk',tags:['sumuk','sumuklu','salya','burun','hapsir']},
+ {id:'kusmuk',name:'kusmuk',cat:'igrenc',art:'kusmuk',tags:['kusmuk','kusuy','kustu','kusar','kusacak','mide','bulan']},
+ {id:'kemik',name:'kemik',cat:'igrenc',art:'kemik',tags:['kemik']},
+ {id:'kafatasi',name:'kafatası',cat:'igrenc',art:'kafatasi',tags:['kafatasi','olum','olmus','iskelet','gebert','mezar']},
+ {id:'hayalet',name:'hayalet',cat:'igrenc',art:'hayalet',tags:['hayalet','ruh','cin']},
+ {id:'tabut',name:'tabut',cat:'igrenc',art:'tabut',tags:['tabut','cenaze']},
+ {id:'leke',name:'kan',cat:'igrenc',art:'leke',tags:['kan','leke','ezil','yarala']},
+ {id:'tuvalet',name:'tuvalet',cat:'igrenc',art:'tuvalet',tags:['tuvalet','klozet','wc','lavabo','sifon','hela']},
+ {id:'araba',name:'araba',cat:'nesne',art:'araba',tags:['araba','otomobil','arac','trafik','kaza','sofor','otoban']},
+ {id:'taksi',name:'taksi',cat:'nesne',art:'taksi',tags:['taksi','taksici']},
+ {id:'otobus',name:'otobüs',cat:'nesne',art:'otobus',tags:['otobus','dolmus','otogar','minibus']},
+ {id:'polisaraba',name:'polis arabası',cat:'nesne',art:'polisaraba',tags:['cevir','polisarab']},
+ {id:'ambulans',name:'ambulans',cat:'nesne',art:'ambulans',tags:['ambulans','hastane','doktor','yarali','sedye','acil']},
+ {id:'ucak',name:'uçak',cat:'nesne',art:'ucak',tags:['ucak','havaalani','havalimani','tatil','yolculuk','pilot']},
+ {id:'ufo',name:'ufo',cat:'nesne',art:'ufo',tags:['ufo','uzayli','alien','kacirm']},
+ {id:'ev',name:'ev',cat:'nesne',art:'ev',tags:['ev','bina','apartman','mahalle','oda','balkon']},
+ {id:'hapis',name:'hapishane',cat:'nesne',art:'hapis',tags:['hapis','hapishane','cezaevi','zincir']},
+ {id:'agac',name:'ağaç',cat:'nesne',art:'agac',tags:['agac','orman','park','bahce']},
+ {id:'gunes',name:'güneş',cat:'nesne',art:'gunes',tags:['gunes','sicak','bronz','sabah']},
+ {id:'plaj',name:'plaj',cat:'nesne',art:'plaj',tags:['plaj','kumsal','tatil','yazlik']},
+ {id:'bulut',name:'yağmur bulutu',cat:'nesne',art:'bulut',tags:['bulut','yagmur','gok','hava','firtina']},
+ {id:'ates',name:'ateş',cat:'nesne',art:'ates',tags:['ates','yanan','yandi','yanar','yangin','alev','cehennem','yakiy','yakti','yakar']},
+ {id:'bomba',name:'bomba',cat:'nesne',art:'bomba',tags:['bomba','patlat','dinamit']},
+ {id:'para',name:'para',cat:'nesne',art:'para',tags:['para','zengin','lira','dolar','maas','borc','kumar','euro']},
+ {id:'telefon',name:'telefon',cat:'nesne',art:'telefon',tags:['telefon','mesaj','instagram','tiktok','selfie','arad','ariyor']},
+ {id:'top',name:'top',cat:'nesne',art:'top',tags:['top','futbol','mac','gol','kaleci','penalti','halisaha','stadyum']},
+ {id:'kupa',name:'kupa',cat:'nesne',art:'kupa',tags:['kupa','sampiyon','kazan']},
+ {id:'mikrofon',name:'mikrofon',cat:'nesne',art:'mikrofon',tags:['mikrofon','sarki','rap','konser','karaoke','sahne']},
+ {id:'gitar',name:'gitar',cat:'nesne',art:'gitar',tags:['gitar','muzik','calgi']},
+ {id:'sise',name:'şişe',cat:'nesne',art:'sise',tags:['sise','alkol','icki','sarhos','icti','sarap','sampanya']},
+ {id:'bira',name:'bira',cat:'turk',art:'bira',tags:['bira','biralar']},
+ {id:'raki',name:'rakı',cat:'turk',art:'raki',tags:['raki','ayran','sut']},
+ {id:'sigara',name:'sigara',cat:'nesne',art:'sigara',tags:['sigara','tutun','izmarit','duman']},
+ {id:'hap',name:'hap',cat:'nesne',art:'hap',tags:['hap','ilac']},
+ {id:'yuzuk',name:'yüzük',cat:'nesne',art:'yuzuk',tags:['yuzuk','evlen','dugun','nisan']},
+ {id:'pasta',name:'pasta',cat:'nesne',art:'pasta',tags:['pasta','dogumgun','kutla']},
+ {id:'kitap',name:'kitap',cat:'nesne',art:'kitap',tags:['kitap','okul','sinav','ders','kopya']},
+ {id:'berber',name:'berber',cat:'nesne',art:'berber',tags:['berber','tras','sac']},
+ {id:'cay',name:'çay',cat:'turk',art:'cay',tags:['cay','kahvehane','bardak','demli','kahve','okey','tavla']},
+ {id:'terlik',name:'terlik',cat:'turk',art:'terlik',tags:['terlik','dayak','firlat','sopa']},
+ {id:'doner',name:'döner',cat:'turk',art:'doner',tags:['doner','yemek','kebap','durum','usta']},
+ {id:'lahmacun',name:'lahmacun',cat:'turk',art:'lahmacun',tags:['lahmacun','pide','pizza']},
+ {id:'burger',name:'hamburger',cat:'turk',art:'burger',tags:['hamburger','burger']},
+ {id:'simit',name:'simit',cat:'turk',art:'simit',tags:['simit','kahvalti','firin','pogaca']},
+ {id:'nazar',name:'nazar boncuğu',cat:'turk',art:'nazar',tags:['nazar','boncuk','masallah','ugur']},
+ {id:'muz',name:'muz',cat:'turk',art:'muz',tags:['muz']},
+ {id:'kedi',name:'kedi',cat:'hayvan',art:'kedi',tags:['kedi','pisi','miyav']},
+ {id:'kopek',name:'köpek',cat:'hayvan',art:'kopek',tags:['kopek','kucu','havla','it']},
+ {id:'balik',name:'balık',cat:'hayvan',art:'balik',tags:['balik','deniz','olta','hamsi','yuz']},
+ {id:'civciv',name:'tavuk',cat:'hayvan',art:'civciv',tags:['civciv','tavuk','horoz','yumurta']},
+ {id:'kus',name:'kuş',cat:'hayvan',art:'kus',tags:['kus','serce']},
+ {id:'guvercin',name:'güvercin',cat:'hayvan',art:'guvercin',tags:['guvercin','kumru']},
+ {id:'maymun',name:'maymun',cat:'hayvan',art:'maymun',tags:['maymun','goril','sempanze','orangutan']},
+ {id:'esek',name:'eşek',cat:'hayvan',art:'esek',tags:['esek','ahir','katir']},
+ {id:'domuz',name:'domuz',cat:'hayvan',art:'domuz',tags:['domuz']},
+ {id:'inek',name:'inek',cat:'hayvan',art:'inek',tags:['inek','dana','boga']},
+ {id:'yilan',name:'yılan',cat:'hayvan',art:'yilan',tags:['yilan']},
+ {id:'timsah',name:'timsah',cat:'hayvan',art:'timsah',tags:['timsah']},
+ {id:'zurafa',name:'zürafa',cat:'hayvan',art:'zurafa',tags:['zurafa']},
+ {id:'ahtapot',name:'ahtapot',cat:'hayvan',art:'ahtapot',tags:['ahtapot']},
+ {id:'penguen',name:'penguen',cat:'hayvan',art:'penguen',tags:['penguen']},
+ {id:'kaplumbaga',name:'kaplumbağa',cat:'hayvan',art:'kaplumbaga',tags:['kaplumbaga','yavas']},
+ {id:'fil',name:'fil',cat:'hayvan',art:'fil',tags:['fil']},
+ {id:'deve',name:'deve',cat:'hayvan',art:'deve',tags:['deve']},
+ {id:'keci',name:'keçi',cat:'hayvan',art:'keci',tags:['keci']},
+ {id:'kirpi',name:'kirpi',cat:'hayvan',art:'kirpi',tags:['kirpi']},
+ {id:'sincap',name:'sincap',cat:'hayvan',art:'sincap',tags:['sincap']},
+ {id:'hamambocegi',name:'hamam böceği',cat:'hayvan',art:'hamambocegi',tags:['hamam','hamambocek','karinca']},
 ];
 const CATS=[['hepsi','Hepsi',null],['efekt','Balon & efekt','balon'],['insan','İnsan','dayi'],['igrenc','İğrenç','bok'],['ayip','Ayıp','yarrak'],['nesne','Nesne','araba'],['turk','Türk işi','cay'],['hayvan','Hayvan','kedi'],['ekip','Ekip','crew_seyit'],['uret','Üretilen',null]];
 function prep(s){s.w=s.h=12;return s;}
@@ -862,6 +987,7 @@ function drawFace(c,S,p){const r=S*.36,lw=Math.max(1.5,S*.03),INK='#2B2340';cons
  // behind the head
  if(p.monkey){ell(-rx*1.02,-r*.05,r*.34,r*.34,p.monkey,1);ell(rx*1.02,-r*.05,r*.34,r*.34,p.monkey,1);ell(-rx*1.02,-r*.05,r*.18,r*.18,p.skin);ell(rx*1.02,-r*.05,r*.18,r*.18,p.skin);}
  else if(!p.mask){ell(-rx*.98,r*.05,r*.15,r*.2,p.skin,1);ell(rx*.98,r*.05,r*.15,r*.2,p.skin,1);}
+ if(p.scarf){ell(0,r*.12,rx*1.28,ry*1.3,p.scarf,1);c.beginPath();c.moveTo(-r*.3,ry*1.2);c.lineTo(0,ry*1.6);c.lineTo(r*.3,ry*1.2);c.closePath();c.fillStyle=p.scarf;c.fill();c.stroke();}
  if(p.hair==='curly'){for(let i=0;i<9;i++){const a=Math.PI*(1.05+i*.1);ell(Math.cos(a)*rx*.92,Math.sin(a)*ry*.92,r*.24,r*.24,p.hairC,1);}}
  // head
  head();c.fillStyle=p.monkey||p.mask||p.skin;c.fill();
@@ -870,6 +996,7 @@ function drawFace(c,S,p){const r=S*.36,lw=Math.max(1.5,S*.03),INK='#2B2340';cons
  if(p.mask){c.fillStyle=p.skin;c.beginPath();c.roundRect?c.roundRect(-rx,-r*.38,rx*2,r*.5,r*.2):c.rect(-rx,-r*.38,rx*2,r*.5);c.fill();}
  if(p.hair==='short'||p.hair==='side'||p.hair==='spiky'||p.hair==='curly'){c.fillStyle=p.hairC;c.beginPath();c.ellipse(0,-ry*.78,rx*1.15,ry*.55,0,0,Math.PI*2);c.fill();
   if(p.hair==='side'){c.beginPath();c.ellipse(-rx*.35,-ry*.42,rx*.62,ry*.3,-.35,0,Math.PI*2);c.fill();}}
+ if(p.scarf){c.fillStyle=p.scarf;c.beginPath();c.ellipse(0,-ry*.62,rx*1.2,ry*.62,0,0,Math.PI*2);c.fill();}
  if(p.beard==='full'){c.fillStyle=p.beardC||p.hairC;c.beginPath();c.ellipse(0,ry*.62,rx*1.05,ry*.62,0,0,Math.PI*2);c.fill();c.beginPath();c.rect(-rx,ry*.15,r*.18,ry);c.rect(rx-r*.18,ry*.15,r*.18,ry);c.fill();}
  if(p.stubble){c.fillStyle='rgba(43,35,64,.35)';for(let y=r*.35;y<ry;y+=r*.13)for(let x=-rx;x<rx;x+=r*.13){if((x*x)/(rx*rx)+(y*y)/(ry*ry)<.95&&Math.abs(x)>r*.05)c.fillRect(x+((y/r*7)%2)*r*.05,y,r*.045,r*.045);}}
  c.restore();head();c.stroke();
@@ -888,6 +1015,7 @@ function drawFace(c,S,p){const r=S*.36,lw=Math.max(1.5,S*.03),INK='#2B2340';cons
  if(p.mask)return;
  // nose
  c.beginPath();c.moveTo(r*.02,r*.08);c.quadraticCurveTo(r*.14,r*.2,-r*.02,r*.24);c.stroke();
+ if(p.nose)ell(r*.04,r*.18,r*.15,r*.15,p.nose,1);
  // mustache
  if(p.must){c.fillStyle=p.beardC||p.hairC||INK;if(p.beard==='full')c.fillStyle='#000';c.beginPath();const t=p.mustThin?.07:.12;c.ellipse(-r*.17,r*.33,r*.2,r*t,.15,0,Math.PI*2);c.ellipse(r*.17,r*.33,r*.2,r*t,-.15,0,Math.PI*2);c.fill();}
  // mouth
@@ -926,7 +1054,7 @@ const DRAWN={
 
 /* ---------------- drawing anything (sticker, face, icon) centred at 0,0 ---------------- */
 function drawThing(c,s,x,y,S,o){o=o||{};c.save();c.translate(x,y);if(o.f)c.scale(-1,1);
- if(s.kind==='face')drawFace(c,S,s.p);else if(s.kind==='icon')drawIcon(c,S,s.icon,o.col||s.col);else if(s.kind&&DRAWN[s.kind])DRAWN[s.kind](c,S);
+ if(s.art)drawArt(c,S*1.02,s.art);else if(s.kind==='face')drawFace(c,S,s.p);else if(s.kind==='icon')drawIcon(c,S,s.icon,o.col||s.col);else if(s.kind&&DRAWN[s.kind])DRAWN[s.kind](c,S);
  else{c.font=`${Math.round(S*.84)}px ${EMOJI_FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(s.ch||'?',0,S*.05);}
  c.restore();}
 
@@ -1006,7 +1134,7 @@ document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.c
 document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-tip]'))tip.style.display='none';});
 
 /* ---------------- shared storage helpers ---------------- */
-const APPV='10';
+const APPV='11';
 function sget(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function sset(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 const QS=new URLSearchParams(location.search);
@@ -1562,6 +1690,7 @@ const qCode=(QS.get('oda')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 if(qCode&&canOnline){$('#codeIn').value=qCode;$('#joinHint').hidden=false;$('#joinHint').textContent=`Davet: ${qCode} odası. Adını yazıp KATIL'a bas.`;$('#joinBtn').classList.add('red');document.body.classList.add('invite');setTimeout(()=>$('#nm').focus(),80);}
 (()=>{const s=$('#oCat');[['karisik','Karışık'],...Object.entries(CATW).map(([k,v])=>[k,v.n]),['ekip','Ekipten biri'],['bizim','Bizim kelimeler']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o);});})();
 (()=>{const b=$('#cuCrew');CREW.forEach(([k,n])=>{const c=el('span','cchip');c.append(stampCanvas(SMAP.get('crew_'+k)),el('span',null,n));b.append(c);});})();
+$$('canvas[data-art]').forEach(c=>paintStampTo(c,{art:c.dataset.art,w:12,h:12}));
 renderCats();setTool('pen');
 window.__dayilar={G:()=>G,S:()=>S,PV:()=>PV,D,O,ME,suggest,botDraw,render,TIMERS,SMAP,cleanOps,wordMatch,CATW};
 }
